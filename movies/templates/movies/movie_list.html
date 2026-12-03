@@ -1,0 +1,84 @@
+
+{% extends "main/base.html" %}
+
+{% block title %}Movies | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="mb-12 flex items-end justify-between">
+    <div>
+        <span class="text-sm font-semibold uppercase tracking-[0.3em] text-tiffany">
+            YOUR CINEMATIC UNIVERSE
+        </span>
+
+        <h1 class="mt-4 font-outfit text-5xl font-bold">
+            Explore <span class="text-tiffany">Movies.</span>
+        </h1>
+
+        <p class="mt-4 text-ivory/60">
+            Discover unforgettable stories and extraordinary films.
+        </p>
+    </div>
+
+    <a href="{% url 'movies:create' %}" class="movie-primary-button">
+        + Add Movie
+    </a>
+</section>
+
+<form method="GET" action="{% url 'movies:list' %}" class="movie-filter-form">
+    <div class="movie-search-field">
+        <label for="movie-search">Search Movies</label>
+        <input
+            type="search"
+            id="movie-search"
+            name="q"
+            value="{{ query }}"
+            placeholder="Search by movie title..."
+        >
+    </div>
+
+    <div class="movie-filter-field">
+        <label for="movie-category">Category</label>
+        <select id="movie-category" name="category">
+            <option value="">All Categories</option>
+
+            {% for value, label in categories %}
+                <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="movie-filter-field">
+        <label for="movie-rating">Age Rating</label>
+        <select id="movie-rating" name="age_rating">
+            <option value="">All Ratings</option>
+
+            {% for value, label in age_ratings %}
+                <option value="{{ value }}" {% if selected_age_rating == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit" class="movie-primary-button">
+        Apply Filters
+    </button>
+
+    <a href="{% url 'movies:list' %}" class="movie-reset-button">
+        Reset
+    </a>
+</form>
+
+<div class="movies-grid">
+    {% for movie in movies %}
+        {% include "movies/components/movie_card.html" with movie=movie %}
+    {% empty %}
+         <p class="text-ivory/60">
+        No movies found matching your filters.
+    </p>
+    {% endfor %}
+</div>
+
+{% endblock %}
