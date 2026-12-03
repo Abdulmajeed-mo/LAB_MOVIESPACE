@@ -1,0 +1,36 @@
+
+{% load static %}
+
+<header class="site-header">
+    <nav class="cinema-navbar">
+        <a href="{% url 'main:home' %}" class="cinema-logo">
+            <img
+                src="{% static 'main/images/branding/logo.png' %}"
+                alt="MovieSpace Logo"
+                class="cinema-logo-image"
+            >
+
+            <span class="cinema-logo-text">
+                MOVIE<span>SPACE</span>
+            </span>
+        </a>
+
+        <div class="cinema-nav-links">
+            <a href="{% url 'main:home' %}" class="cinema-nav-link">
+                Home
+            </a>
+
+            <a href="/movies/" class="cinema-nav-link">
+                Movies
+            </a>
+
+            <a href="/actors/" class="cinema-nav-link">
+                Actors
+            </a>
+        </div>
+
+        <span class="cinema-nav-label">
+            YOUR CINEMA UNIVERSE
+        </span>
+    </nav>
+</header>

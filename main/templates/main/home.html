@@ -1,0 +1,44 @@
+
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}Home | MovieSpace{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-content">
+        <span class="hero-eyebrow">
+            WELCOME TO MOVIESPACE
+        </span>
+
+        <h1 class="hero-title">
+            Every Movie Has a
+            <span>Story.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover extraordinary films, iconic actors,
+            and unforgettable cinematic moments in one
+            elegant space inspired by the magic of cinema.
+        </p>
+
+        <div class="hero-actions">
+            <a href="/movies/" class="hero-primary-button">
+                Explore Movies
+            </a>
+
+            <a href="/actors/" class="hero-secondary-button">
+                Meet the Actors
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-image-wrapper">
+        <img
+            src="{% static 'main/images/branding/hero-movie.jpg' %}"
+            alt="A cinematic movie theater"
+            class="hero-image"
+        >
+    </div>
+</section>
+{% endblock %}
