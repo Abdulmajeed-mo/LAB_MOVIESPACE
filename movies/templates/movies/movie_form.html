@@ -18,7 +18,7 @@
 
         <p class="mt-4 text-ivory/60">
             {% if is_edit %}
-                Update the movie information, cast, and featured image.
+                Update movie information, cast, and images.
             {% else %}
                 Add a new film to the MovieSpace collection.
             {% endif %}
@@ -105,5 +105,69 @@
             {% endif %}
         </div>
     </form>
+
+    {% if is_edit %}
+        <section class="movie-gallery-section">
+            <span class="text-sm font-semibold uppercase tracking-[0.3em] text-tiffany">
+                MOVIE IMAGES
+            </span>
+
+            <h2 class="mt-3 mb-6 font-outfit text-3xl font-bold">
+                Manage <span class="text-tiffany">Gallery.</span>
+            </h2>
+
+            <form
+                method="POST"
+                action="{% url 'movies:image_add' movie.id %}"
+                enctype="multipart/form-data"
+                class="movie-gallery-upload"
+            >
+                {% csrf_token %}
+
+                <label for="{{ image_form.image.id_for_label }}">
+                    Add Gallery Image
+                </label>
+
+                {{ image_form.image }}
+
+                <button type="submit" class="movie-primary-button">
+                    Upload Image
+                </button>
+            </form>
+
+            <div class="movie-gallery-grid">
+                {% for image in gallery %}
+                    <div class="movie-gallery-item">
+                        <img
+                            src="{{ image.image.url }}"
+                            alt="Scene from {{ movie.title }}"
+                            loading="lazy"
+                        >
+
+                        <form
+                            method="POST"
+                            action="{% url 'movies:image_delete' movie.id image.id %}"
+                            class="movie-gallery-delete-form"
+                        >
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="movie-gallery-delete"
+                                aria-label="Delete gallery image"
+                                onclick="return confirm('Delete this image?')"
+                            >
+                                ×
+                            </button>
+                        </form>
+                    </div>
+                {% empty %}
+                    <p class="text-ivory/60">
+                        No gallery images yet. Upload the first one!
+                    </p>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
 </section>
 {% endblock %}

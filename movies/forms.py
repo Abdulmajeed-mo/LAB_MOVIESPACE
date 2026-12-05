@@ -1,7 +1,7 @@
 
 from django import forms
 
-from .models import Movie
+from .models import Movie , Review
 
 
 class MovieForm(forms.ModelForm):
@@ -44,3 +44,34 @@ class MovieForm(forms.ModelForm):
             )
 
         return title
+
+
+from .models import MovieImage
+
+
+class MovieImageForm(forms.ModelForm):
+    class Meta:
+        model = MovieImage
+        fields = ["image"]
+        widgets = {
+            "image": forms.FileInput(
+                attrs={"accept": "image/*"}
+            ),
+        }
+
+
+class ReviewForm(forms.ModelForm):
+    class Meta:
+        model = Review
+        fields = ["text", "score"]
+        widgets = {
+            "text": forms.Textarea(
+                attrs={
+                    "placeholder": "Share your thoughts about this movie...",
+                    "rows": 4,
+                }
+            ),
+            "score": forms.RadioSelect(
+                    choices=[(i, str(i)) for i in range(1, 6)]
+                        ),
+        }

@@ -855,3 +855,355 @@ body {
     border-color: #57d8bf;
     color: #57d8bf;
 }
+
+.movie-gallery-section {
+    margin-top: 85px;
+    padding-bottom: 60px;
+}
+
+.movie-gallery-header {
+    margin-bottom: 30px;
+}
+
+.movie-gallery-upload {
+    display: flex;
+    align-items: end;
+    gap: 18px;
+    margin-bottom: 35px;
+    padding: 24px;
+    border: 1px solid rgba(87, 216, 191, 0.15);
+    border-radius: 20px;
+    background: #243638;
+}
+
+.movie-gallery-upload label {
+    color: #f4f5ed;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.movie-gallery-upload input[type="file"] {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #45615d;
+    border-radius: 12px;
+    background: #18292c;
+    color: #f4f5ed;
+    cursor: pointer;
+}
+
+.movie-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.movie-gallery-item {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+    border: 1px solid rgba(87, 216, 191, 0.12);
+    border-radius: 18px;
+    background: #243638;
+}
+
+.movie-gallery-item > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.movie-gallery-item:hover > img {
+    transform: scale(1.05);
+}
+
+.movie-gallery-delete-form {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}
+
+.movie-gallery-delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: rgba(16, 29, 32, 0.85);
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.movie-gallery-delete:hover {
+    background: #b64646;
+}
+
+
+.upload-preview {
+    display: block;
+    width: 180px;
+    height: 230px;
+    margin-top: 18px;
+    border: 1px solid rgba(87, 216, 191, 0.4);
+    border-radius: 14px;
+    object-fit: cover;
+    background: #18292c;
+}
+
+.upload-preview[hidden] {
+    display: none;
+}
+
+.movie-gallery-upload .upload-preview {
+    width: 140px;
+    height: 100px;
+    margin-top: 0;
+}
+
+
+.movie-reviews-section {
+    margin-top: 75px;
+    padding-bottom: 70px;
+}
+
+.movie-review-form {
+    max-width: 750px;
+    margin-top: 30px;
+    padding: 30px;
+    border: 1px solid rgba(87, 216, 191, 0.15);
+    border-radius: 22px;
+    background: #243638;
+}
+
+.movie-reviews-list {
+    display: grid;
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.movie-review-card {
+    padding: 26px;
+    border: 1px solid rgba(87, 216, 191, 0.12);
+    border-radius: 18px;
+    background: #243638;
+}
+
+.movie-review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.movie-review-score {
+    color: #e8bb6b;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+.movie-reviews-section {
+    width: 100%;
+    margin-top: 38px;
+    padding: 28px;
+    border: 1px solid rgba(87, 216, 191, 0.18);
+    border-radius: 24px;
+    background: #243638;
+}
+
+.movie-reviews-section .movie-review-form {
+    width: 100%;
+    max-width: none;
+    margin: 24px 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.rating-container {
+    margin-bottom: 26px;
+}
+
+.rating-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    color: #f4f5ed;
+    font-size: 14px;
+}
+
+#rating-value {
+    color: #e8bb6b;
+    font-weight: 700;
+}
+
+.rating-interaction {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.rating-stars {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 15px;
+    border-radius: 999px;
+    background: #f4f5ed;
+}
+
+.rating-star {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.rating-star input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.rating-star span {
+    color: #b9bfbd;
+    font-size: 34px;
+    line-height: 1;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.rating-star.is-active span {
+    color: #f2b900;
+    transform: scale(1.1);
+}
+
+.rating-star:has(input:focus-visible) {
+    outline: 2px solid #57d8bf;
+    outline-offset: 3px;
+    border-radius: 5px;
+}
+
+.rating-face {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    font-size: 43px;
+    line-height: 1;
+    transition: transform 0.25s ease;
+}
+
+.rating-face.is-changing {
+    transform: scale(1.15);
+}
+
+.rating-description {
+    min-height: 22px;
+    margin-top: 14px;
+    color: #b9c9c4;
+    font-size: 13px;
+}
+
+.movie-reviews-section .movie-reviews-list {
+    display: grid;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.movie-reviews-section .movie-review-card {
+    padding: 20px;
+    border-radius: 16px;
+    background: #18292c;
+}
+
+.movie-review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.movie-review-score {
+    color: #e8bb6b;
+    font-weight: 700;
+}
+
+.movie-detail-info {
+    min-width: 0;
+}
+
+.movie-gallery-section {
+    margin-top: 65px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rating-star span,
+    .rating-face {
+        transition: none;
+    }
+}
+
+
+.rating-star {
+    cursor: pointer;
+    user-select: none;
+}
+
+.rating-star span {
+    pointer-events: none;
+}
+
+.rating-star input {
+    cursor: pointer;
+}
+
+@keyframes cinema-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cinema-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-content,
+    .movie-detail-info,
+    .actor-detail-info {
+        animation: cinema-fade-up 0.7s ease-out both;
+    }
+
+    .hero-image-wrapper,
+    .movie-detail-image,
+    .actor-detail-image {
+        animation: cinema-fade-in 0.9s ease-out both;
+    }
+
+    .movie-card,
+    .actor-card {
+        animation: cinema-fade-up 0.55s ease-out both;
+    }
+}

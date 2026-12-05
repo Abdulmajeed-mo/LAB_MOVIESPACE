@@ -1,8 +1,7 @@
-
+from .forms import MovieForm, MovieImageForm, ReviewForm
+from .models import Movie, MovieImage
+from django.views.decorators.http import require_POST
 from django.shortcuts import render, get_object_or_404, redirect
-
-from .models import Movie
-from .forms import MovieForm
 
 
 def movie_list(request):
@@ -15,8 +14,8 @@ def movie_list(request):
     if query:
         movies = movies.filter(title__icontains=query)
 
-    valid_categories = dict(Movie.CATEGORY_CHOICES)
-    valid_age_ratings = dict(Movie.AGE_RATING_CHOICES)
+    valid_categories = dict(Movie._meta.get_field("category").flatchoices)
+    valid_age_ratings = dict(Movie._meta.get_field("age_rating").flatchoices)
 
     if category in valid_categories:
         movies = movies.filter(category=category)
@@ -31,25 +30,36 @@ def movie_list(request):
         "query": query,
         "selected_category": category,
         "selected_age_rating": age_rating,
-        "categories": Movie.CATEGORY_CHOICES,
-        "age_ratings": Movie.AGE_RATING_CHOICES,
+        "categories": Movie._meta.get_field("category").choices,
+        "age_ratings": Movie._meta.get_field("age_rating").choices,
     }
 
     return render(request, "movies/movie_list.html", context)
 
 
+
 def movie_detail(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
-    cast = movie.cast.all()
-    gallery = movie.gallery.all()
-    reviews = movie.reviews.order_by("-created_at", "-id")
+    if request.method == "POST":
+        review_form = ReviewForm(request.POST)
+
+        if review_form.is_valid():
+            review = review_form.save(commit=False)
+            review.movie = movie
+            review.save()
+
+            return redirect("movies:detail", movie_id=movie.id)
+    else:
+        review_form = ReviewForm()
 
     context = {
         "movie": movie,
-        "cast": cast,
-        "gallery": gallery,
-        "reviews": reviews,
+        "cast": movie.cast.all(),
+        "gallery": movie.gallery.all(),
+        "reviews": movie.reviews.order_by("-created_at", "-id"),
+        "image_form": MovieImageForm(),
+        "review_form": review_form,
     }
 
     return render(request, "movies/movie_detail.html", context)
@@ -70,6 +80,7 @@ def movie_create(request):
         {"form": form, "is_edit": False}
     )
 
+
 def movie_update(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
@@ -89,7 +100,13 @@ def movie_update(request, movie_id):
     return render(
         request,
         "movies/movie_form.html",
-        {"form": form, "movie": movie, "is_edit": True}
+        {
+            "form": form,
+            "movie": movie,
+            "is_edit": True,
+            "gallery": movie.gallery.all(),
+            "image_form": MovieImageForm(),
+        }
     )
 
 def movie_delete(request, movie_id):
@@ -104,3 +121,32 @@ def movie_delete(request, movie_id):
         "movies/movie_confirm_delete.html",
         {"movie": movie}
     )
+
+
+
+@require_POST
+def movie_image_add(request, movie_id):
+    movie = get_object_or_404(Movie, id=movie_id)
+    form = MovieImageForm(request.POST, request.FILES)
+
+    if form.is_valid():
+        movie_image = form.save(commit=False)
+        movie_image.movie = movie
+        movie_image.save()
+
+    return redirect("movies:update", movie_id=movie.id)
+
+
+@require_POST
+def movie_image_delete(request, movie_id, image_id):
+    movie = get_object_or_404(Movie, id=movie_id)
+
+    movie_image = get_object_or_404(
+        MovieImage,
+        id=image_id,
+        movie=movie
+    )
+
+    movie_image.delete()
+
+    return redirect("movies:update", movie_id=movie.id)
