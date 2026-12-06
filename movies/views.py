@@ -157,3 +157,7 @@ def movie_image_delete(request, movie_id, image_id):
     movie_image.delete()
 
     return redirect("movies:update", movie_id=movie.id)
+
+
+
+
