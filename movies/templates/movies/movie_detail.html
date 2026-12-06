@@ -25,6 +25,23 @@
             {{ movie.title }}
         </h1>
 
+        <div class="movie-rating-summary">
+            {% if average_rating is not None %}
+                <span class="movie-rating-average">
+                    ★ {{ average_rating|floatformat:1 }} / 5
+                </span>
+
+                <span class="movie-rating-count">
+                    Based on {{ reviews_count }}
+                    review{{ reviews_count|pluralize }}
+                </span>
+            {% else %}
+                <span class="movie-rating-count">
+                    Not rated yet
+                </span>
+            {% endif %}
+        </div>
+
         <div class="movie-detail-meta">
             <span>{{ movie.release_year }}</span>
             <span>{{ movie.get_category_display }}</span>
@@ -71,7 +88,6 @@
 
                     <div class="rating-interaction">
                         <div class="rating-stars" id="rating-stars">
- 
                             {% for choice in review_form.score %}
                                 {% if choice.data.value %}
                                     <label class="rating-star" for="{{ choice.id_for_label }}">
@@ -80,7 +96,6 @@
                                     </label>
                                 {% endif %}
                             {% endfor %}
-
                         </div>
 
                         <span class="rating-face" id="rating-face" aria-hidden="true">
@@ -152,7 +167,11 @@
     <div class="movie-cast-grid">
         {% for actor in cast %}
             <a href="{% url 'actors:detail' actor.id %}" class="movie-cast-card">
-                <img src="{{ actor.avatar.url }}" alt="{{ actor.name }}">
+                <img
+                    src="{{ actor.avatar.url }}"
+                    alt="{{ actor.name }}"
+                    loading="lazy"
+                >
                 <span>{{ actor.name }}</span>
             </a>
         {% empty %}

@@ -17,6 +17,10 @@
                             alt="{{ movie.title }}"
                             loading="lazy"
                         >
+                        <span class="poster-strip-overlay">
+                            <strong>{{ movie.title }}</strong>
+                            <small>{{ movie.release_year }}</small>
+                        </span>
                     </a>
                 {% endfor %}
             </div>
@@ -29,6 +33,10 @@
                             alt=""
                             loading="lazy"
                         >
+                        <span class="poster-strip-overlay">
+                            <strong>{{ movie.title }}</strong>
+                            <small>{{ movie.release_year }}</small>
+                        </span>
                     </a>
                 {% endfor %}
             </div>
@@ -36,6 +44,14 @@
     </div>
 
     <section class="hero-section cinema-hero-center">
+        <div class="cinema-hero-background">
+            <img
+                src="{% static 'main/images/branding/hero-movie.jpg' %}"
+                alt=""
+                class="cinema-hero-background-image"
+            >
+        </div>
+
         <div class="hero-content">
             <span class="hero-eyebrow">
                 WELCOME TO MOVIESPACE
@@ -62,16 +78,6 @@
                 </a>
             </div>
         </div>
-
-<div class="cinema-hero-background">
-    <img
-        src="{% static 'main/images/branding/hero-movie.jpg' %}"
-        alt=""
-        class="cinema-hero-background-image"
-    >
-</div>
-
-       
     </section>
 
     <div class="poster-strip poster-strip-right">
@@ -84,6 +90,10 @@
                             alt="{{ movie.title }}"
                             loading="lazy"
                         >
+                        <span class="poster-strip-overlay">
+                            <strong>{{ movie.title }}</strong>
+                            <small>{{ movie.release_year }}</small>
+                        </span>
                     </a>
                 {% endfor %}
             </div>
@@ -96,6 +106,10 @@
                             alt=""
                             loading="lazy"
                         >
+                        <span class="poster-strip-overlay">
+                            <strong>{{ movie.title }}</strong>
+                            <small>{{ movie.release_year }}</small>
+                        </span>
                     </a>
                 {% endfor %}
             </div>
@@ -135,6 +149,7 @@
         {% endfor %}
     </div>
 </section>
+
 
 <section class="home-actors-section">
     <div class="home-section-heading">
@@ -216,6 +231,7 @@
                     <img
                         src="{{ review.movie.featured_image.url }}"
                         alt="{{ review.movie.title }}"
+                        loading="lazy"
                     >
 
                     <span>

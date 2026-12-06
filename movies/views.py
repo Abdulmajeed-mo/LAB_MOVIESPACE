@@ -1,8 +1,8 @@
 from .forms import MovieForm, MovieImageForm, ReviewForm
-from .models import Movie, MovieImage
+from .models import Movie, MovieImage, Review
 from django.views.decorators.http import require_POST
 from django.shortcuts import render, get_object_or_404, redirect
-
+from django.db.models import Avg, Count
 
 def movie_list(request):
     query = request.GET.get("q", "").strip()
@@ -40,6 +40,11 @@ def movie_list(request):
 
 def movie_detail(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
+    
+    rating_stats = Review.objects.filter(movie=movie).aggregate(
+        average_rating=Avg("score"),
+        reviews_count=Count("id"),
+    )
 
     if request.method == "POST":
         review_form = ReviewForm(request.POST)
@@ -60,6 +65,8 @@ def movie_detail(request, movie_id):
         "reviews": movie.reviews.order_by("-created_at", "-id"),
         "image_form": MovieImageForm(),
         "review_form": review_form,
+        "average_rating": rating_stats["average_rating"],
+        "reviews_count": rating_stats["reviews_count"],
     }
 
     return render(request, "movies/movie_detail.html", context)
