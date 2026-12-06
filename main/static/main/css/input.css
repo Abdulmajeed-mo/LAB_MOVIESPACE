@@ -1207,3 +1207,304 @@ body {
         animation: cinema-fade-up 0.55s ease-out both;
     }
 }
+
+
+.home-featured-section {
+    margin-top: 85px;
+    padding-bottom: 65px;
+}
+
+.home-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 35px;
+}
+
+.home-view-all {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+    border: 1px solid rgba(87, 216, 191, 0.4);
+    border-radius: 999px;
+    color: #57d8bf;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.home-view-all:hover {
+    background: rgba(87, 216, 191, 0.1);
+    transform: translateY(-3px);
+}
+
+
+.home-actors-section,
+.home-reviews-section {
+    margin-top: 75px;
+    padding-bottom: 60px;
+}
+
+.home-actor-item {
+    position: relative;
+}
+
+.home-actor-count {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 8px 14px;
+    border: 1px solid rgba(87, 216, 191, 0.3);
+    border-radius: 999px;
+    background: rgba(16, 29, 32, 0.88);
+    color: #57d8bf;
+    font-size: 12px;
+    font-weight: 700;
+    backdrop-filter: blur(10px);
+}
+
+.home-reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.home-review-card {
+    padding: 28px;
+    border: 1px solid rgba(87, 216, 191, 0.15);
+    border-radius: 22px;
+    background: #243638;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.home-review-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(87, 216, 191, 0.5);
+}
+
+.home-review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.home-review-text {
+    min-height: 80px;
+    margin-top: 22px;
+    color: #d2dcda;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.home-review-movie {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f4f5ed;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.home-review-movie img {
+    width: 46px;
+    height: 64px;
+    border-radius: 7px;
+    object-fit: cover;
+}
+
+.home-review-movie span:last-child {
+    margin-left: auto;
+}
+
+.home-review-movie:hover {
+    color: #57d8bf;
+}
+
+
+.cinema-hero-layout {
+    display: grid;
+    grid-template-columns: 135px minmax(0, 1fr) 135px;
+    align-items: center;
+    gap: 22px;
+    width: 100%;
+    min-height: 610px;
+    margin-top: 15px;
+}
+
+.cinema-hero-center {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 25px;
+    min-width: 0;
+    min-height: 610px;
+    padding: 20px 0;
+}
+
+.cinema-hero-center .hero-title {
+    font-size: clamp(38px, 4vw, 58px);
+}
+
+.cinema-hero-center .hero-description {
+    font-size: 15px;
+}
+
+.cinema-hero-center .hero-image-wrapper {
+    height: 480px;
+}
+
+.cinema-hero-center .hero-actions {
+    flex-wrap: wrap;
+}
+
+.cinema-hero-center .hero-primary-button,
+.cinema-hero-center .hero-secondary-button {
+    min-width: 140px;
+    padding: 13px 18px;
+}
+
+.poster-strip {
+    position: relative;
+    height: 590px;
+    overflow: hidden;
+    border-radius: 18px;
+    mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        black 15%,
+        black 85%,
+        transparent
+    );
+}
+
+.poster-strip-track {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    animation: cinema-scroll-up 55s linear infinite;
+    will-change: transform;
+}
+
+.poster-strip-right .poster-strip-track {
+    animation-name: cinema-scroll-down;
+}
+
+.poster-strip-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 12px;
+}
+
+.poster-strip-group a {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(87, 216, 191, 0.18);
+    border-radius: 12px;
+    background: #243638;
+}
+
+.poster-strip-group img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.poster-strip-group a:hover img {
+    transform: scale(1.06);
+}
+
+.poster-strip:hover .poster-strip-track {
+    animation-play-state: paused;
+}
+
+@keyframes cinema-scroll-up {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-50%);
+    }
+}
+
+@keyframes cinema-scroll-down {
+    from {
+        transform: translateY(-50%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .poster-strip-track {
+        animation: none;
+    }
+}
+
+.cinema-hero-center {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 590px;
+    padding: 60px 50px;
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(87, 216, 191, 0.15);
+    border-radius: 24px;
+    background: #101d20;
+}
+
+.cinema-hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.cinema-hero-background-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.cinema-hero-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(16, 29, 32, 0.96) 0%,
+        rgba(16, 29, 32, 0.85) 42%,
+        rgba(16, 29, 32, 0.4) 100%
+    );
+}
+
+.cinema-hero-center .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+}
+
+.cinema-hero-center .hero-title {
+    font-size: clamp(40px, 4.5vw, 64px);
+    line-height: 1.1;
+}
+
+.cinema-hero-center .hero-description {
+    max-width: 440px;
+    line-height: 1.8;
+}
