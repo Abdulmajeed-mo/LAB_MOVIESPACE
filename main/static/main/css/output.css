@@ -1684,6 +1684,27 @@ body {
   max-width: 440px;
   line-height: 1.8;
 }
+.cinema-hero-background-image {
+  animation: cinematic-zoom 25s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+.cinema-hero-center .hero-title span {
+  color: #57d8bf;
+  text-shadow: 0 0 35px rgba(87, 216, 191, 0.28);
+}
+@keyframes cinematic-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema-hero-background-image {
+    animation: none;
+  }
+}
 @property --tw-border-style {
   syntax: "*";
   inherits: false;
