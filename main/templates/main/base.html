@@ -24,7 +24,14 @@
     {% include "main/components/navbar.html" %}
 
     <main class="mx-auto min-h-screen w-full max-w-[1440px] px-12 py-10">
-        {% block content %}{% endblock %}
+        {% if messages %}
+<div class="lab-messages" aria-live="polite">
+    {% for message in messages %}
+        <div class="lab-message lab-message-{{ message.level_tag }}" role="status">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+{% block content %}{% endblock %}
     </main>
 
     {% include "main/components/footer.html" %}

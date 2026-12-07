@@ -1,5 +1,5 @@
 
-from django.db.models import Count
+from django.db.models import Count, Avg
 from django.shortcuts import render
 
 from actors.models import Actor
@@ -7,7 +7,7 @@ from movies.models import Movie, Review
 
 
 def home(request):
-    featured_movies = Movie.objects.order_by(
+    featured_movies = Movie.objects.annotate(average_rating=Avg("reviews__score")).order_by(
         "-release_year", "-id"
     )[:4]
 

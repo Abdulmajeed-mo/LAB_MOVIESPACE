@@ -1,46 +1,72 @@
+
+from django.contrib import messages
+from django.core.paginator import Paginator
+from django.db.models import Avg, Count
+from django.shortcuts import render, get_object_or_404, redirect
+from django.views.decorators.http import require_POST
+
 from .forms import MovieForm, MovieImageForm, ReviewForm
 from .models import Movie, MovieImage, Review
-from django.views.decorators.http import require_POST
-from django.shortcuts import render, get_object_or_404, redirect
-from django.db.models import Avg, Count
+
 
 def movie_list(request):
     query = request.GET.get("q", "").strip()
-    category = request.GET.get("category", "")
+    selected_categories = request.GET.getlist("category")
     age_rating = request.GET.get("age_rating", "")
+
+    valid_categories = dict(
+        Movie._meta.get_field("category").flatchoices
+    )
+    valid_age_ratings = dict(
+        Movie._meta.get_field("age_rating").flatchoices
+    )
+
+    selected_categories = [
+        item for item in selected_categories
+        if item in valid_categories
+    ]
 
     movies = Movie.objects.all()
 
     if query:
         movies = movies.filter(title__icontains=query)
 
-    valid_categories = dict(Movie._meta.get_field("category").flatchoices)
-    valid_age_ratings = dict(Movie._meta.get_field("age_rating").flatchoices)
-
-    if category in valid_categories:
-        movies = movies.filter(category=category)
+    if selected_categories:
+        movies = movies.filter(category__in=selected_categories)
 
     if age_rating in valid_age_ratings:
         movies = movies.filter(age_rating=age_rating)
 
-    movies = movies.order_by("-release_year", "-id")
+    movies = movies.annotate(
+        average_rating=Avg("reviews__score")
+    ).order_by("-release_year", "-id")
+
+    paginator = Paginator(movies, 8)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    page_params = request.GET.copy()
+    page_params.pop("page", None)
 
     context = {
-        "movies": movies,
+        "movies": page_obj,
+        "page_obj": page_obj,
         "query": query,
-        "selected_category": category,
+        "selected_category": (
+            selected_categories[0] if selected_categories else ""
+        ),
+        "selected_categories": selected_categories,
         "selected_age_rating": age_rating,
         "categories": Movie._meta.get_field("category").choices,
         "age_ratings": Movie._meta.get_field("age_rating").choices,
+        "page_query": page_params.urlencode(),
     }
 
     return render(request, "movies/movie_list.html", context)
 
 
-
 def movie_detail(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
-    
+
     rating_stats = Review.objects.filter(movie=movie).aggregate(
         average_rating=Avg("score"),
         reviews_count=Count("id"),
@@ -53,6 +79,11 @@ def movie_detail(request, movie_id):
             review = review_form.save(commit=False)
             review.movie = movie
             review.save()
+
+            messages.success(
+                request,
+                "Review submitted successfully."
+            )
 
             return redirect("movies:detail", movie_id=movie.id)
     else:
@@ -71,12 +102,14 @@ def movie_detail(request, movie_id):
 
     return render(request, "movies/movie_detail.html", context)
 
+
 def movie_create(request):
     if request.method == "POST":
         form = MovieForm(request.POST, request.FILES)
 
         if form.is_valid():
             movie = form.save()
+            messages.success(request, "Movie added successfully.")
             return redirect("movies:detail", movie_id=movie.id)
     else:
         form = MovieForm()
@@ -100,6 +133,7 @@ def movie_update(request, movie_id):
 
         if form.is_valid():
             form.save()
+            messages.success(request, "Movie updated successfully.")
             return redirect("movies:detail", movie_id=movie.id)
     else:
         form = MovieForm(instance=movie)
@@ -116,11 +150,13 @@ def movie_update(request, movie_id):
         }
     )
 
+
 def movie_delete(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
     if request.method == "POST":
         movie.delete()
+        messages.success(request, "Movie deleted successfully.")
         return redirect("movies:list")
 
     return render(
@@ -128,7 +164,6 @@ def movie_delete(request, movie_id):
         "movies/movie_confirm_delete.html",
         {"movie": movie}
     )
-
 
 
 @require_POST
@@ -140,6 +175,11 @@ def movie_image_add(request, movie_id):
         movie_image = form.save(commit=False)
         movie_image.movie = movie
         movie_image.save()
+
+        messages.success(
+            request,
+            "Gallery image added successfully."
+        )
 
     return redirect("movies:update", movie_id=movie.id)
 
@@ -156,8 +196,9 @@ def movie_image_delete(request, movie_id, image_id):
 
     movie_image.delete()
 
+    messages.success(
+        request,
+        "Gallery image deleted successfully."
+    )
+
     return redirect("movies:update", movie_id=movie.id)
-
-
-
-
