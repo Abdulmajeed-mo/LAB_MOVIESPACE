@@ -57,13 +57,19 @@
         </div>
 
         <div class="mt-8 flex gap-4">
-            <a href="{% url 'movies:update' movie.id %}" class="movie-primary-button">
-                Edit Movie
-            </a>
+          
+{% if user.is_authenticated and user.is_staff %}
+    <div class="mt-8 flex gap-4">
+        <a href="{% url 'movies:update' movie.id %}" class="movie-primary-button">
+            Edit Movie
+        </a>
 
-            <a href="{% url 'movies:delete' movie.id %}" class="movie-danger-button">
-                Delete Movie
-            </a>
+        <a href="{% url 'movies:delete' movie.id %}" class="movie-danger-button">
+            Delete Movie
+        </a>
+    </div>
+{% endif %}
+
         </div>
 
         <section class="movie-reviews-section">
@@ -75,7 +81,8 @@
                 Rate This <span class="text-tiffany">Movie.</span>
             </h2>
 
-            <form method="POST" class="movie-review-form">
+           {% if user.is_authenticated %}
+    <form method="POST" action="{% url 'movies:review_create' movie.id %}" class="movie-review-form">
                 {% csrf_token %}
 
                 {{ review_form.non_field_errors }}
@@ -124,6 +131,26 @@
                 </button>
             </form>
 
+            {% else %}
+                <div class="movie-login-prompt">
+                    <h3>Want to share your thoughts?</h3>
+
+                    <p>
+                        Join MovieSpace to rate this movie and write your review.
+                    </p>
+
+                    <div class="flex gap-4">
+                        <a href="{% url 'users:login' %}?next={{ request.path|urlencode }}" class="movie-primary-button">
+                            Login to Review
+                        </a>
+
+                        <a href="{% url 'users:signup' %}" class="movie-reset-button">
+                            Create Account
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+
             <div class="movie-reviews-list">
                 <h3 class="font-outfit text-xl font-semibold">
                     Audience Feedback
@@ -132,10 +159,19 @@
                 {% for review in reviews %}
                     <article class="movie-review-card">
                         <div class="movie-review-header">
+
+                            <p class="movie-review-author">
+                                {% if review.user %}
+                                    Reviewed by {{ review.user.username }}
+                                {% else %}
+                                    Reviewed by Guest
+                                {% endif %}
+                            </p>
+
                             <span class="movie-review-score">
                                 ★ {{ review.score }}/5
                             </span>
-
+                              
                             <time class="text-sm text-ivory/50">
                                 {{ review.created_at|date:"M d, Y" }}
                             </time>

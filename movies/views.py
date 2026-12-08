@@ -1,5 +1,6 @@
 
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count
 from django.shortcuts import render, get_object_or_404, redirect
@@ -7,6 +8,7 @@ from django.views.decorators.http import require_POST
 
 from .forms import MovieForm, MovieImageForm, ReviewForm
 from .models import Movie, MovieImage, Review
+from users.decorators import admin_required
 
 
 def movie_list(request):
@@ -72,30 +74,14 @@ def movie_detail(request, movie_id):
         reviews_count=Count("id"),
     )
 
-    if request.method == "POST":
-        review_form = ReviewForm(request.POST)
-
-        if review_form.is_valid():
-            review = review_form.save(commit=False)
-            review.movie = movie
-            review.save()
-
-            messages.success(
-                request,
-                "Review submitted successfully."
-            )
-
-            return redirect("movies:detail", movie_id=movie.id)
-    else:
-        review_form = ReviewForm()
-
     context = {
         "movie": movie,
         "cast": movie.cast.all(),
         "gallery": movie.gallery.all(),
-        "reviews": movie.reviews.order_by("-created_at", "-id"),
-        "image_form": MovieImageForm(),
-        "review_form": review_form,
+        "reviews": movie.reviews.select_related("user").order_by(
+            "-created_at", "-id"
+        ),
+        "review_form": ReviewForm(),
         "average_rating": rating_stats["average_rating"],
         "reviews_count": rating_stats["reviews_count"],
     }
@@ -103,6 +89,26 @@ def movie_detail(request, movie_id):
     return render(request, "movies/movie_detail.html", context)
 
 
+@login_required(login_url="users:login")
+@require_POST
+def review_create(request, movie_id):
+    movie = get_object_or_404(Movie, id=movie_id)
+    form = ReviewForm(request.POST)
+
+    if form.is_valid():
+        review = form.save(commit=False)
+        review.movie = movie
+        review.user = request.user
+        review.save()
+
+        messages.success(request, "Review submitted successfully.")
+        return redirect("movies:detail", movie_id=movie.id)
+
+    messages.error(request, "Please provide a valid rating and review.")
+    return redirect("movies:detail", movie_id=movie.id)
+
+
+@admin_required
 def movie_create(request):
     if request.method == "POST":
         form = MovieForm(request.POST, request.FILES)
@@ -121,6 +127,7 @@ def movie_create(request):
     )
 
 
+@admin_required
 def movie_update(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
@@ -151,6 +158,7 @@ def movie_update(request, movie_id):
     )
 
 
+@admin_required
 def movie_delete(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
@@ -166,6 +174,7 @@ def movie_delete(request, movie_id):
     )
 
 
+@admin_required
 @require_POST
 def movie_image_add(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
@@ -184,6 +193,7 @@ def movie_image_add(request, movie_id):
     return redirect("movies:update", movie_id=movie.id)
 
 
+@admin_required
 @require_POST
 def movie_image_delete(request, movie_id, image_id):
     movie = get_object_or_404(Movie, id=movie_id)

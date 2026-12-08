@@ -1,7 +1,7 @@
 
 from django.db import models
 from actors.models import Actor
-
+from django.conf import settings
 
 class Movie(models.Model):
     class Category(models.TextChoices):
@@ -68,6 +68,15 @@ class Review(models.Model):
 
     def __str__(self):
         return f"{self.movie.title} - {self.score}/5"
+    
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="movie_reviews",
+        null=True,
+        blank=True,
+    )
+        
 
 
 class MovieImage(models.Model):

@@ -20,17 +20,36 @@
                 Home
             </a>
 
-            <a href="/movies/" class="cinema-nav-link">
+            <a href="{% url 'movies:list' %}" class="cinema-nav-link">
                 Movies
             </a>
 
-            <a href="/actors/" class="cinema-nav-link">
+            <a href="{% url 'actors:list' %}" class="cinema-nav-link">
                 Actors
             </a>
         </div>
 
-        <span class="cinema-nav-label">
-            YOUR CINEMA UNIVERSE
-        </span>
+        <div class="cinema-nav-auth">
+            {% if user.is_authenticated %}
+                <form
+                    method="POST"
+                    action="{% url 'users:logout' %}"
+                    class="navbar-logout-form"
+                >
+                    {% csrf_token %}
+                    <button type="submit" class="navbar-auth-link">
+                        Logout
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'users:login' %}" class="navbar-auth-link">
+                    Login
+                </a>
+
+                <a href="{% url 'users:signup' %}" class="navbar-signup-button">
+                    Sign Up
+                </a>
+            {% endif %}
+        </div>
     </nav>
 </header>

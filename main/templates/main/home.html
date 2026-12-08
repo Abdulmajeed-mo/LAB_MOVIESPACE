@@ -6,6 +6,26 @@
 
 {% block content %}
 
+{% if user.is_authenticated %}
+    <div class="home-user-welcome">
+        <div class="home-user-welcome-content">
+            <span class="home-welcome-indicator"></span>
+
+            <p>
+                Welcome back,
+                <strong>{{ user.username }}</strong>
+                <span aria-hidden="true">✦</span>
+            </p>
+        </div>
+
+        {% if user.is_staff %}
+            <span class="home-welcome-admin">
+                ADMIN
+            </span>
+        {% endif %}
+    </div>
+{% endif %}
+
 <section class="cinema-hero-layout">
     <div class="poster-strip poster-strip-left">
         <div class="poster-strip-track">

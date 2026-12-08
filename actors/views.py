@@ -5,6 +5,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 
 from .models import Actor
 from .forms import ActorForm
+from users.decorators import admin_required
 
 
 def actor_list(request):
@@ -50,6 +51,7 @@ def actor_detail(request, actor_id):
     )
 
 
+@admin_required
 def actor_create(request):
     if request.method == "POST":
         form = ActorForm(request.POST, request.FILES)
@@ -71,6 +73,7 @@ def actor_create(request):
     )
 
 
+@admin_required
 def actor_update(request, actor_id):
     actor = get_object_or_404(Actor, id=actor_id)
 
@@ -99,6 +102,7 @@ def actor_update(request, actor_id):
     )
 
 
+@admin_required
 def actor_delete(request, actor_id):
     actor = get_object_or_404(Actor, id=actor_id)
 

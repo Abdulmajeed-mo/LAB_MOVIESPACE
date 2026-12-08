@@ -29,6 +29,7 @@
         </div>
 
         <div class="mt-10 flex gap-4">
+            {% if user.is_authenticated and user.is_staff %}
             <a href="{% url 'actors:update' actor.id %}" class="actor-edit-button">
                 Edit Actor
             </a>
@@ -36,6 +37,7 @@
             <a href="{% url 'actors:delete' actor.id %}" class="actor-delete-button">
                 Delete Actor
             </a>
+            {% endif %}
         </div>
     </div>
 </section>
