@@ -4,6 +4,23 @@
 {% block title %}{{ movie.title }} | MovieSpace{% endblock %}
 
 {% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'profiles/profiles.css' %}">
+
+<div class="ms-favorite-container">
+    {% if user.is_authenticated %}
+        <form class="ms-favorite-movie-form" method="post" action="{% url 'profiles:bookmark_toggle' movie.id %}">
+            {% csrf_token %}
+            <button type="submit" class="ms-favorite-toggle {% if is_bookmarked %}ms-favorite-active{% endif %}" aria-label="{% if is_bookmarked %}Remove from favorites{% else %}Add to favorites{% endif %}">
+                <span aria-hidden="true">{% if is_bookmarked %}♥{% else %}♡{% endif %}</span>
+                {% if is_bookmarked %}Saved to Favorites{% else %}Add to Favorites{% endif %}
+            </button>
+        </form>
+    {% else %}
+        <a class="ms-favorite-toggle" href="{% url 'users:login' %}?next={{ request.path|urlencode }}">♡ Log in to save this movie</a>
+    {% endif %}
+</div>
+
 <a href="{% url 'movies:list' %}" class="mb-9 inline-block text-tiffany hover:underline">
     ← Back to Movies
 </a>
@@ -158,6 +175,13 @@
 
                 {% for review in reviews %}
                     <article class="movie-review-card">
+    <div class="ms-review-byline">
+        {% if review.user and review.user.profile.avatar %}
+            <img class="ms-review-avatar" src="{{ review.user.profile.avatar.url }}" alt="{{ review.user.username }} profile picture">
+        {% else %}
+            <span class="ms-review-avatar ms-review-avatar-empty" aria-hidden="true">{% if review.user %}{{ review.user.username|first|upper }}{% else %}G{% endif %}</span>
+        {% endif %}
+    </div>
                         <div class="movie-review-header">
 
                             <p class="movie-review-author">

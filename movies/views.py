@@ -1,3 +1,4 @@
+from profiles.models import Bookmark
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -76,6 +77,10 @@ def movie_detail(request, movie_id):
 
     context = {
         "movie": movie,
+        "is_bookmarked": (
+            Bookmark.objects.filter(user=request.user, movie=movie).exists()
+            if request.user.is_authenticated else False
+        ),
         "cast": movie.cast.all(),
         "gallery": movie.gallery.all(),
         "reviews": movie.reviews.select_related("user").order_by(

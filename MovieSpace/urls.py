@@ -41,3 +41,5 @@ if settings.DEBUG or settings.ALLOWED_HOSTS == ["127.0.0.1", "localhost"]:
             {"document_root": settings.MEDIA_ROOT},
         ),
     ]
+
+urlpatterns += [path("account/", include("profiles.urls"))]

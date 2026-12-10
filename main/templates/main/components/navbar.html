@@ -27,6 +27,11 @@
             <a href="{% url 'actors:list' %}" class="cinema-nav-link">
                 Actors
             </a>
+        
+            {% if user.is_authenticated %}
+                <a href="{% url 'profiles:profile' %}" class="cinema-nav-link">Profile</a>
+                <a href="{% url 'profiles:bookmarks' %}" class="cinema-nav-link">Bookmarks</a>
+            {% endif %}
         </div>
 
         <div class="cinema-nav-auth">
