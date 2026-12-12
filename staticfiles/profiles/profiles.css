@@ -12,3 +12,20 @@
 .ms-review-byline{display:inline-flex;vertical-align:middle;margin:0 10px 8px 0}
 .ms-review-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #57d8bf}
 .ms-review-avatar-empty{display:flex;align-items:center;justify-content:center;background:#243638;color:#57d8bf;font-weight:800;font-size:17px}
+
+.ms-my-reviews{margin-top:48px}
+.ms-reviews-heading h2{font-size:clamp(27px,4vw,38px);font-weight:800;margin:6px 0}
+.ms-reviews-heading h2 span{color:#57d8bf}
+.ms-reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.ms-personal-review{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ms-personal-review-head{display:flex;gap:12px;align-items:start;justify-content:space-between;flex-wrap:wrap}
+.ms-review-movie{color:#f4f5ed;font-size:19px;font-weight:800;text-decoration:none}
+.ms-review-movie:hover{color:#57d8bf}
+.ms-review-rating{color:#e8bb6b;font-weight:800;white-space:nowrap}
+.ms-review-content{color:#d5e2df;line-height:1.75;overflow-wrap:anywhere;margin:0}
+.ms-review-date{color:#97aaa4;font-size:12px;margin-top:auto}
+.ms-no-reviews{color:#a3b4b0}
+
+.ms-moderator-review-delete{display:flex;justify-content:flex-end;margin-top:10px}
+.ms-moderator-delete-button{background:transparent;color:#fda4af;border:1px solid #a34b5d;border-radius:999px;padding:8px 15px;font-size:12px;font-weight:700;cursor:pointer;transition:background .2s}
+.ms-moderator-delete-button:hover{background:#6b2837;color:white}

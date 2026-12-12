@@ -29,7 +29,7 @@
         </div>
 
         <div class="mt-10 flex gap-4">
-            {% if user.is_authenticated and user.is_staff %}
+            {% if user.is_staff or perms.actors.change_actor %}
             <a href="{% url 'actors:update' actor.id %}" class="actor-edit-button">
                 Edit Actor
             </a>

@@ -25,3 +25,7 @@
 .ms-review-content{color:#d5e2df;line-height:1.75;overflow-wrap:anywhere;margin:0}
 .ms-review-date{color:#97aaa4;font-size:12px;margin-top:auto}
 .ms-no-reviews{color:#a3b4b0}
+
+.ms-moderator-review-delete{display:flex;justify-content:flex-end;margin-top:10px}
+.ms-moderator-delete-button{background:transparent;color:#fda4af;border:1px solid #a34b5d;border-radius:999px;padding:8px 15px;font-size:12px;font-weight:700;cursor:pointer;transition:background .2s}
+.ms-moderator-delete-button:hover{background:#6b2837;color:white}

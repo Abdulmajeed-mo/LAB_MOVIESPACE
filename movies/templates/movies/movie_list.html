@@ -20,7 +20,7 @@
         </p>
     </div>
 
-{% if user.is_authenticated and user.is_staff %}
+{% if user.is_staff or perms.movies.add_movie %}
     <a href="{% url 'movies:create' %}" class="movie-primary-button">
         + Add Movie
     </a>

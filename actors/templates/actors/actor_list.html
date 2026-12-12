@@ -21,7 +21,7 @@
     </div>
 
   
-{% if user.is_authenticated and user.is_staff %}
+{% if user.is_staff or perms.actors.add_actor %}
     <a
         href="{% url 'actors:create' %}"
         class="rounded-full bg-tiffany px-7 py-3 font-semibold text-midnight transition hover:-translate-y-1 hover:bg-[#74e9d1]"

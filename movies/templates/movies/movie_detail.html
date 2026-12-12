@@ -204,7 +204,14 @@
                         <p class="mt-4 leading-7 text-ivory/75">
                             {{ review.text|linebreaksbr }}
                         </p>
-                    </article>
+                    
+                    {% if user.is_superuser or perms.movies.delete_review %}
+                        <form method="post" action="{% url 'movies:review_delete' movie.id review.id %}" class="ms-moderator-review-delete">
+                            {% csrf_token %}
+                            <button type="submit" class="ms-moderator-delete-button" onclick="return confirm('Delete this review? This cannot be undone.');">Delete Review</button>
+                        </form>
+                    {% endif %}
+</article>
                 {% empty %}
                     <p class="text-ivory/60">
                         No reviews yet. Be the first to rate this movie!

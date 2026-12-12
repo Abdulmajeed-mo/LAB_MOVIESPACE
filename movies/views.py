@@ -10,6 +10,7 @@ from django.views.decorators.http import require_POST
 from .forms import MovieForm, MovieImageForm, ReviewForm
 from .models import Movie, MovieImage, Review
 from users.decorators import admin_required
+from users.decorators import model_permission_required
 
 
 def movie_list(request):
@@ -113,7 +114,7 @@ def review_create(request, movie_id):
     return redirect("movies:detail", movie_id=movie.id)
 
 
-@admin_required
+@model_permission_required("movies.add_movie", allow_staff=True)
 def movie_create(request):
     if request.method == "POST":
         form = MovieForm(request.POST, request.FILES)
@@ -132,7 +133,7 @@ def movie_create(request):
     )
 
 
-@admin_required
+@model_permission_required("movies.change_movie", allow_staff=True)
 def movie_update(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
@@ -163,7 +164,7 @@ def movie_update(request, movie_id):
     )
 
 
-@admin_required
+@model_permission_required("movies.delete_movie", allow_staff=True)
 def movie_delete(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
@@ -179,7 +180,7 @@ def movie_delete(request, movie_id):
     )
 
 
-@admin_required
+@model_permission_required("movies.change_movie", allow_staff=True)
 @require_POST
 def movie_image_add(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
@@ -198,7 +199,7 @@ def movie_image_add(request, movie_id):
     return redirect("movies:update", movie_id=movie.id)
 
 
-@admin_required
+@model_permission_required("movies.change_movie", allow_staff=True)
 @require_POST
 def movie_image_delete(request, movie_id, image_id):
     movie = get_object_or_404(Movie, id=movie_id)
@@ -217,3 +218,12 @@ def movie_image_delete(request, movie_id, image_id):
     )
 
     return redirect("movies:update", movie_id=movie.id)
+
+
+@model_permission_required("movies.delete_review")
+@require_POST
+def review_delete(request, movie_id, review_id):
+    review = get_object_or_404(Review, pk=review_id, movie_id=movie_id)
+    review.delete()
+    messages.success(request, "Review deleted successfully.")
+    return redirect("movies:detail", movie_id=movie_id)
